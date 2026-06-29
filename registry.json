@@ -1,0 +1,23 @@
+{
+  "$schema": "./.vscode/registry.schema.json",
+  "components": [
+    {
+      "name": "icon-button",
+      "description": "Accessible icon button that emits a `press` event",
+      "files": ["components/icon-button/icon-button.js"],
+      "deps": []
+    },
+    {
+      "name": "toast",
+      "description": "Toast host with a show(message, opts) method",
+      "files": ["components/toast/toast.js"],
+      "deps": []
+    },
+    {
+      "name": "modal",
+      "description": "Accessible dialog with open()/close(), Escape + backdrop close",
+      "files": ["components/modal/modal.js"],
+      "deps": ["icon-button"]
+    }
+  ]
+}

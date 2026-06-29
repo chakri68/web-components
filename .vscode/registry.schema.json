@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/your-github-username/web-components/registry.schema.json",
+  "title": "web-components registry",
+  "description": "Manifest of components installable with get.sh.",
+  "type": "object",
+  "required": ["components"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or URL to this schema (enables editor IntelliSense)."
+    },
+    "components": {
+      "type": "array",
+      "description": "Every installable component.",
+      "items": { "$ref": "#/$defs/component" }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "required": ["name", "description", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Unique component id (kebab-case). Used as the `add` argument and the destination subfolder name."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One-line summary shown by `get.sh list`. Avoid the characters | { } \" — the CLI's jq-free parser reserves them.",
+          "pattern": "^[^|{}\"]+$"
+        },
+        "files": {
+          "type": "array",
+          "description": "Repo-relative paths to copy. Map: components/foo/foo.js -> <COMPONENTS_DIR>/foo/foo.js (the SRC_PREFIX is stripped).",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^components/.+",
+            "description": "Path under components/."
+          }
+        },
+        "deps": {
+          "type": "array",
+          "description": "Names of other components to install first (resolved recursively, deps-first, de-duplicated).",
+          "default": [],
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["/registry.json"],
+      "url": "./.vscode/registry.schema.json"
+    }
+  ]
+}
